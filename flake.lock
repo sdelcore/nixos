@@ -731,11 +731,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794442175,
-        "narHash": "sha256-lVc0VGSkdZny6GC9Kc7BO1O5iYsTgBRtSp4yya+sB7c=",
+        "lastModified": 1795918604,
+        "narHash": "sha256-Zfrsycv5PABAJy70aqvhVpwSyqAP+pAkZgBpDNFGe78=",
         "owner": "sdelcore",
         "repo": "voiced",
-        "rev": "80cd587f9fdab725f5aa3f5fd2de6c6917d25376",
+        "rev": "42b775bb6e77f043b8b5c5a6ec8a33ca97930206",
         "type": "github"
       },
       "original": {
