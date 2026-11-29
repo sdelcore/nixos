@@ -13,6 +13,7 @@
     ./claude-code/default.nix
     ./rofi.nix
     ./zen-browser.nix
+    ./vivaldi.nix
   ];
 
 }

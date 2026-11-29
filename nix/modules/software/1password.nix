@@ -28,6 +28,7 @@
           firefox
           firefox-bin
           zen
+          vivaldi
         '';
         mode = "0755";
       };
