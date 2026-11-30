@@ -1,14 +1,19 @@
 { pkgs, ... }:
 let
   pname = "buzz-desktop";
-  version = "0.5.30";
+  version = "1.0.6";
   src = pkgs.fetchurl {
-    url = "https://github.com/block/buzz/releases/download/desktop-v${version}/Buzz_${version}_amd64.AppImage";
-    hash = "sha256-AAZc110TQPDucGamgOUgimlXw4mjquzBgvTwc6oWzZo=";
+    url = "https://github.com/block/buzz-app/releases/download/v${version}/Buzz_${version}_x86_64.AppImage";
+    hash = "sha256-vwwbkPCIlBsfMm9Gxz8tMdRb+gPF7ToGDpr+g3sZmI0=";
   };
-  contents = pkgs.appimageTools.extractType2 { inherit pname version src; };
-  buzz = pkgs.appimageTools.wrapType2 {
+  contents = pkgs.appimageTools.extractType2 {
     inherit pname version src;
+    # Use the FHS OpenSSL so GStreamer plugins can load against the same version.
+    postExtract = "rm $out/usr/lib/libcrypto.so.3";
+  };
+  buzz = pkgs.appimageTools.wrapAppImage {
+    inherit pname version;
+    src = contents;
     extraPkgs = pkgs: with pkgs; [
       zstd elfutils webkitgtk_4_1 libsoup_3 glib-networking libayatana-appindicator
       gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-libav
@@ -18,8 +23,11 @@ let
       export GST_PLUGIN_PATH="$GST_PLUGIN_SYSTEM_PATH_1_0"
     '';
     extraInstallCommands = ''
-      install -Dm444 ${contents}/Buzz.desktop $out/share/applications/Buzz.desktop
-      install -Dm444 ${contents}/buzz-desktop.png $out/share/icons/hicolor/256x256/apps/buzz-desktop.png
+      install -Dm444 '${contents}/Buzz Foundation.desktop' $out/share/applications/Buzz.desktop
+      substituteInPlace $out/share/applications/Buzz.desktop \
+        --replace-fail 'Exec=Buzz' 'Exec=buzz-desktop' \
+        --replace-fail 'Name=Buzz Foundation' 'Name=Buzz'
+      install -Dm444 ${contents}/Buzz.png $out/share/icons/hicolor/256x256/apps/Buzz.png
     '';
   };
 in {
