@@ -24,7 +24,7 @@
     NIXOS_OZONE_WL = "1";
     MOZ_ENABLE_WAYLAND = "1";
     EDITOR = "nvim";
-    BROWSER = "zen";
+    BROWSER = "vivaldi";
     TERMINAL = "ghostty";
   };
 
