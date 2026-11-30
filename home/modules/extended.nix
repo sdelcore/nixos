@@ -1,5 +1,6 @@
 { pkgs, ... }: {
   imports = [
+    ./buzz.nix
     ../modules/easyeffects.nix
     ../modules/fastfetch.nix
     ../modules/ghostty.nix
