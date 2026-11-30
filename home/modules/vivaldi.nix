@@ -7,6 +7,8 @@
 # below keeps the launcher Wayland-native too.
 
 {
+  nixpkgs.config.allowUnfree = true;
+
   home.packages = [
     (pkgs.vivaldi.override {
       proprietaryCodecs = true;
