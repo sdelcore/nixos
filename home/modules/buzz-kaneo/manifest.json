@@ -1,0 +1,9 @@
+{
+  "id": "sdelcore.kaneo",
+  "name": "Kaneo tasks",
+  "apiVersion": 1,
+  "description": "Preview Kaneo task links and prepare readable task summaries.",
+  "host": {
+    "processes": [{ "id": "task", "program": "buzz-kaneo" }]
+  }
+}

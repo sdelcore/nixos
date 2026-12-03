@@ -31,5 +31,9 @@ let
     '';
   };
 in {
-  home.packages = [ buzz ];
+  home.packages = [ buzz (pkgs.writeShellScriptBin "buzz-kaneo" ''
+    exec ${pkgs.python3}/bin/python3 ${./buzz-kaneo/task.py}
+  '') ];
+  xdg.dataFile."buzz-plugins/kaneo/manifest.json".source = ./buzz-kaneo/manifest.json;
+  xdg.dataFile."buzz-plugins/kaneo/plugin.js".source = ./buzz-kaneo/plugin.js;
 }
