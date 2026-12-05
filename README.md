@@ -35,17 +35,18 @@ activation of these configuration changes requires explicit authorization.
 
 ## Browsers
 
-`vivaldi` is the Chromium-based daily driver: vertical tabs, workspaces, tab stacks and
-tab tiling cover the Zen workflow it replaces, and Blink runs Chrome Web Store extensions.
-It is installed from `home/modules/vivaldi.nix`; Zen stays installed as the Firefox-based
-fallback. `home/modules/xdg.nix` and `BROWSER` in `nix/modules/default.nix` both point at
-Vivaldi, and `vivaldi` is listed in `1password/custom_allowed_browsers` so the desktop app
-can hand links to its extension. The desktop-entry id is `vivaldi-stable.desktop`.
+`google-chrome` is the daily driver and the browser-automation target. It comes from
+`nix/modules/desktop/packages.nix`; `home/modules/xdg.nix` and `BROWSER` in
+`nix/modules/default.nix` both point at it, and `google-chrome` is listed in
+`1password/custom_allowed_browsers` so the desktop app can hand links to its extension.
+The desktop-entry id is `google-chrome.desktop` and the binary is `google-chrome-stable`.
+Zen stays installed from `home/modules/zen-browser.nix` as the Firefox-based fallback, and
+Brave is available from `home/modules/brave.nix`.
 
 Browser automation (Hermes desktop, browser-harness, Browser Use) drives a Chromium-family
-browser over CDP. Its Linux profile discovery covers Chrome, Chromium, Edge and Brave but
-not Vivaldi's `~/.config/vivaldi`, so agent runs use `google-chrome` (still installed) or a
-Vivaldi launched with `--remote-debugging-port=9222` and `BU_CDP_URL=http://127.0.0.1:9222`.
+browser over CDP and discovers Chrome profiles on Linux by default, so agent runs attach to
+Chrome with no `BU_CDP_URL` override. A Vivaldi daily driver was tried and dropped: the
+discovery does not read `~/.config/vivaldi`, so it needed Chrome anyway.
 
 ## Commands
 

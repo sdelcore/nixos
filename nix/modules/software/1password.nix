@@ -28,7 +28,7 @@
           firefox
           firefox-bin
           zen
-          vivaldi
+          google-chrome
         '';
         mode = "0755";
       };
