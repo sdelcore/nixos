@@ -1,7 +1,10 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "update": "auto",
-  "plugins": ["@dietrichgebert/ponytail"],
+  "agents": {
+    "general": { "model": "litellm/chatgpt/gpt-6-luna" },
+    "explore": { "model": "litellm/chatgpt/gpt-6-luna" }
+  },
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
     { "action": "provider.use", "resource": "litellm", "effect": "allow" }

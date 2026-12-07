@@ -20,15 +20,26 @@ in
   config = {
     programs.mcp.servers.kaneo.command = "${kaneoMcp}";
 
+    home.activation.installBrowse = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -x "$HOME/.local/bin/browse" ]; then
+        export PATH="${lib.makeBinPath (with pkgs; [ curl coreutils gnugrep gnused gnutar gzip ])}:$PATH"
+        ${pkgs.curl}/bin/curl -fsSL https://opencode.ai/browse/install | ${pkgs.bash}/bin/bash -s -- --no-setup
+      fi
+    '';
+
     home.activation.ompMcpConfig =
       lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         out="${config.home.homeDirectory}/.omp/agent/mcp.json"
         mkdir -p "$(dirname "$out")"
         if [ -f "$out" ]; then
-          ${pkgs.jq}/bin/jq --argjson new '${mcpConfigJson}' '. * $new' \
+          ${pkgs.jq}/bin/jq --argjson new '${mcpConfigJson}' \
+            --arg browse "${config.home.homeDirectory}/.local/bin/browse" \
+            '. * $new | .mcpServers.browse = {command: $browse, args: ["mcp"]}' \
             "$out" > "$out.tmp" && mv "$out.tmp" "$out"
         else
-          echo '${mcpConfigJson}' | ${pkgs.jq}/bin/jq . > "$out"
+          echo '${mcpConfigJson}' | ${pkgs.jq}/bin/jq \
+            --arg browse "${config.home.homeDirectory}/.local/bin/browse" \
+            '.mcpServers.browse = {command: $browse, args: ["mcp"]}' > "$out"
         fi
       '';
 

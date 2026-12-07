@@ -74,8 +74,9 @@
       url = "github:akitaonrails/ai-usagebar";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ponytail = {
-      url = "github:DietrichGebert/ponytail";
+    pi-config.url = "git+ssh://git@github.com/sdelcore/pi-config.git";
+    agent-skills = {
+      url = "git+ssh://git@github.com/sdelcore/agent-skills.git";
       flake = false;
     };
   };

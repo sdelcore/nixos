@@ -84,6 +84,23 @@ in
     # Claude Code and other agents share one user instruction file.
     ".claude/AGENTS.md".source = ./AGENTS.md;
     ".claude/CLAUDE.md".source = ./AGENTS.md;
+    ".claude/agents/orchestrate-scout.md".text = ''
+      ---
+      name: orchestrate-scout
+      description: Read-only exploration for delegated orchestration tasks.
+      tools: Read, Glob, Grep
+      model: haiku
+      ---
+      Investigate the assigned scope and report evidence, relevant paths, and risks. Do not edit files.
+    '';
+    ".claude/agents/orchestrate-worker.md".text = ''
+      ---
+      name: orchestrate-worker
+      description: Implements a bounded delegated task with verification.
+      model: sonnet
+      ---
+      Complete the assigned scope, verify the result, and report changes, checks, and unresolved risks.
+    '';
   } // commandEntries // outputStyleEntries;
 
   # Deep-merge base settings into ~/.claude/settings.json on every activation.

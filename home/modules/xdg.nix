@@ -1,5 +1,5 @@
 {...}: let
-  browser = "vivaldi-stable.desktop";
+  browser = "google-chrome.desktop";
 in {
   xdg = {
     enable = true;

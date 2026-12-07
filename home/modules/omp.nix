@@ -37,7 +37,7 @@ in
 
     managed=$(${pkgs.jq}/bin/jq -n '{
       modelRoles: {
-        default: "litellm/chatgpt/gpt-6-luna:high",
+        default: "litellm/chatgpt/gpt-6.1-sol:high",
         advisor: "litellm/chatgpt/gpt-6.1-sol:medium",
         tiny: "litellm/chatgpt/gpt-6-luna:low",
         smol: "litellm/chatgpt/gpt-6-luna:low",
@@ -47,6 +47,9 @@ in
       },
       compaction: {
         thresholdTokens: 400000
+      },
+      computer: {
+        enabled: true
       },
       advisor: {
         enabled: false,

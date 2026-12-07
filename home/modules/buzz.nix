@@ -1,10 +1,10 @@
 { pkgs, ... }:
 let
   pname = "buzz-desktop";
-  version = "1.0.6";
+  version = "1.0.11";
   src = pkgs.fetchurl {
     url = "https://github.com/block/buzz-app/releases/download/v${version}/Buzz_${version}_x86_64.AppImage";
-    hash = "sha256-vwwbkPCIlBsfMm9Gxz8tMdRb+gPF7ToGDpr+g3sZmI0=";
+    hash = "sha256-/kGHsMtwbPA32oAaSFqzXUhd8caMHB4Bn+mKlZZT/vY=";
   };
   contents = pkgs.appimageTools.extractType2 {
     inherit pname version src;
