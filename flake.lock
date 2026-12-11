@@ -630,7 +630,6 @@
         "shared": "shared",
         "voiced": "voiced",
         "wagent": "wagent",
-        "zen-browser": "zen-browser",
         "zjstatus": "zjstatus"
       }
     },
@@ -850,26 +849,6 @@
       "original": {
         "owner": "sdelcore",
         "repo": "wagent",
-        "type": "github"
-      }
-    },
-    "zen-browser": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796050398,
-        "narHash": "sha256-6UScNUdrmCbWPHxJwKEn1/WqkbwHlRTWxAjHaEs4EnY=",
-        "owner": "youwen5",
-        "repo": "zen-browser-flake",
-        "rev": "d977f6f84ea96047a42ec6d9371725b401dfe856",
-        "type": "github"
-      },
-      "original": {
-        "owner": "youwen5",
-        "repo": "zen-browser-flake",
         "type": "github"
       }
     },

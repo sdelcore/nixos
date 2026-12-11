@@ -13,7 +13,6 @@
     ./orca.nix
     ./claude-code/default.nix
     ./rofi.nix
-    ./zen-browser.nix
   ];
 
   home.file.".pi/agent/AGENTS.md".source = ./claude-code/AGENTS.md;

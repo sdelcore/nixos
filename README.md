@@ -36,8 +36,7 @@ activation of these configuration changes requires explicit authorization.
 ## Browsers
 
 Google Chrome is the default browser and is installed with the shared desktop
-packages. Zen remains installed for access to existing browser data. Browser
-automation also uses Chrome through CDP.
+packages. Browser automation also uses Chrome through CDP.
 
 ## Commands
 
