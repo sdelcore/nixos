@@ -527,11 +527,11 @@
         "pi": "pi"
       },
       "locked": {
-        "lastModified": 1796483833,
-        "narHash": "sha256-JTQxUi3m1PaTRGh6J6DxJkV56JN2yci7a1I2A/ff3W4=",
+        "lastModified": 1796926688,
+        "narHash": "sha256-rCJntFa+4s6VO6DIGAPNc9zEfPb+g02esqKzd59jECo=",
         "ref": "refs/heads/main",
-        "rev": "9c03172cb701afd827d7f15a5256225110bdf5e3",
-        "revCount": 3,
+        "rev": "2f395f2b009d5977789fbc69be42158b3388f4c4",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://git@github.com/sdelcore/pi-config.git"
       },
