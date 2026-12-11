@@ -3,11 +3,11 @@
     "agent-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796483833,
-        "narHash": "sha256-P3nd/8jti8lCJRhPUDn1HD1yDduDgmQ0N/mtSwlHhF0=",
+        "lastModified": 1796913248,
+        "narHash": "sha256-kWV6aAw5xq4bux3ZtWR5w1GuSwjAMladOACja67kGK4=",
         "ref": "refs/heads/main",
-        "rev": "97df7dd59ce69c0ec57267146feb6779f4196460",
-        "revCount": 3,
+        "rev": "1084b65111b2784de018ed4ac88bab7db516fb3c",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://git@github.com/sdelcore/agent-skills.git"
       },
