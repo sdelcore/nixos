@@ -818,11 +818,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795918604,
-        "narHash": "sha256-Zfrsycv5PABAJy70aqvhVpwSyqAP+pAkZgBpDNFGe78=",
+        "lastModified": 1797483772,
+        "narHash": "sha256-juZaZC3Eux54SLx6xdTRBEkdpaefJtXFcbGIBidyhlc=",
         "owner": "sdelcore",
         "repo": "voiced",
-        "rev": "42b775bb6e77f043b8b5c5a6ec8a33ca97930206",
+        "rev": "f0d7f2c9da64d368dce3f2c90182acae3d6060bb",
         "type": "github"
       },
       "original": {
