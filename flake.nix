@@ -178,6 +178,11 @@
 
         nightman = mkSystem "nightman" { };
 
+        strongdad = mkSystem "strongdad" {
+          extraModules = [ inputs.disko.nixosModules.disko ];
+          extraHomeSpecialArgs = { username = primaryUser; };
+        };
+
         testvm = mkSystem "testvm" { };
 
         lab = mkSystem "lab" {

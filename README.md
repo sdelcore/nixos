@@ -1,6 +1,6 @@
 # NixOS Configuration
 
-Flake-based NixOS configurations for `dayman`, `nightman`, and `lab`, with shared system modules and Home Manager environments.
+Flake-based NixOS configurations for `dayman`, `nightman`, `lab`, and `strongdad`, with shared system modules and Home Manager environments.
 
 ## Hosts
 
@@ -9,6 +9,7 @@ Flake-based NixOS configurations for `dayman`, `nightman`, and `lab`, with share
 | `dayman` | Laptop | Intel CPU, NVIDIA GPU | NVMe (Disko), TLP, Thunderbolt, lid controls |
 | `nightman` | Desktop | AMD CPU, NVIDIA GPU | NVMe and additional drives, triple monitors, virtualization |
 | `lab` | SBC / lab box | — | SATA (Disko), minimal Hyprland; firewall disabled |
+| `strongdad` | Workstation / Incus host | HP Z2 SFF G5, i7-10700, 62 GB RAM | NVMe (Disko), minimal headless; Incus + nftables |
 
 `testvm` is a throwaway GNOME VM target for testing host configurations; it is not a physical host.
 
